@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas de antenas y mesh</title>
+<meta name="description" content="Generador de antenas para PCB, asistente de NanoVNA, planos de antenas de varilla y asistente de nodos mesh.">
+<style>
+  :root {
+    --fondo: #f5f4fa; --tarjeta: #ffffff; --texto: #1c1b2e; --muted: #5d5b75;
+    --linea: #dcd9ec; --acento: #8a6a1f; --suave: #efe9d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) {
+      --fondo: #12112a; --tarjeta: #1b1a3a; --texto: #ecebf7; --muted: #a6a4c4;
+      --linea: #2e2c57; --acento: #e0b84f; --suave: #2a2850;
+    }
+  }
+  :root[data-tema="oscuro"] {
+    --fondo: #12112a; --tarjeta: #1b1a3a; --texto: #ecebf7; --muted: #a6a4c4;
+    --linea: #2e2c57; --acento: #e0b84f; --suave: #2a2850;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  h1 { margin: 0 0 .3rem; font-size: 1.7rem; }
+  .sub { color: var(--muted); margin: 0 0 1.6rem; max-width: 60ch; }
+  .controles { display: flex; gap: .5rem; flex-shrink: 0; }
+  .controles button, .controles select {
+    background: var(--tarjeta); color: var(--texto); border: 1px solid var(--linea);
+    border-radius: 999px; padding: .35rem .8rem; cursor: pointer; font: inherit; font-size: .85rem;
+  }
+  h2 {
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--acento); margin: 2rem 0 .7rem;
+  }
+  .rejilla { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 16px;
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .45rem;
+  }
+  .tarjeta h3 { margin: 0; font-size: 1.05rem; }
+  .tarjeta p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+  .etiqueta {
+    align-self: flex-start; font-size: .72rem; padding: .1rem .55rem; border-radius: 999px;
+    background: var(--suave); color: var(--acento); border: 1px solid var(--linea);
+  }
+  .enlaces { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .3rem; font-size: .9rem; }
+  a { color: var(--acento); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .aviso {
+    margin-top: 2.2rem; padding: .8rem 1rem; border: 1px dashed var(--linea);
+    border-radius: 12px; color: var(--muted); font-size: .88rem;
+  }
+  footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-t>Herramientas de antenas y mesh</h1>
+      <p class="sub" data-t>Proyectos abiertos para diseñar antenas impresas en PCB, medirlas con un NanoVNA y montar redes mesh.</p>
+    </div>
+    <div class="controles">
+      <select id="idioma" aria-label="Idioma">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <button id="tema" type="button"></button>
+    </div>
+  </header>
+
+  <h2 data-t>Antenas</h2>
+  <div class="rejilla">
+
+    <article class="tarjeta">
+      <h3>Chirptenna</h3>
+      <span class="etiqueta">alpha 0.7.0</span>
+      <p data-t>Generador de antenas fractales y planares para PCB: elige un tipo y una banda, ajústalo y exporta a KiCad, Gerber o DXF. Simulación con openEMS.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/chirptenna/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/chirptenna" data-t>Código</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Chirptenna VNA</h3>
+      <span class="etiqueta">alpha</span>
+      <p data-t>Mide cualquier antena con un NanoVNA desde el navegador (Web Serial): resonancia, ROE, Smith y cuánto alargar o cortar.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/Chirptenna-VNA/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/Chirptenna-VNA" data-t>Código</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Chirptenna Wire</h3>
+      <span class="etiqueta">alpha</span>
+      <p data-t>Planos para construir antenas de varilla, tubo e hilo, calculados con NEC2.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/Chirptenna-Wire/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/Chirptenna-Wire" data-t>Código</a>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 data-t>Radioaficionado</h2>
+  <div class="rejilla">
+
+    <article class="tarjeta">
+      <h3>Chirptenna APRS</h3>
+      <span class="etiqueta">firmware</span>
+      <p data-t>Firmware LoRa APRS para nRF52840 (pinout Meshtastic): tracker o digipeater, configurable desde la web.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/Chirptenna-APRS/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/Chirptenna-APRS" data-t>Código</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Chirptenna Log</h3>
+      <span class="etiqueta">web</span>
+      <p data-t>Logbook de radioaficionado de código abierto para un solo operador: diario, concursos y activaciones. ADIF, Cabrillo y CSV.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/Chirptenna-Log/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/Chirptenna-Log" data-t>Código</a>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 data-t>Mesh</h2>
+  <div class="rejilla">
+
+    <article class="tarjeta">
+      <h3 data-t>Asistente nodos mesh</h3>
+      <span class="etiqueta">web</span>
+      <p data-t>Configurador 3D para placas Meshtastic: lista de materiales y montaje guiado paso a paso.</p>
+      <div class="enlaces">
+        <a href="https://sqtactical.github.io/mesh-configurator/" data-t>Web</a>
+        <a href="https://github.com/sqtactical/mesh-configurator" data-t>Código</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="aviso" data-t>Estado honesto: casi todo lo de antenas está validado solo en simulación (openEMS), y hay medidas reales de unas pocas placas. Cada herramienta indica su estado y sus límites.</p>
+
+  <footer>
+    <span data-t>Código bajo AGPL-3.0; diseños publicados bajo CC BY-NC 4.0.</span> ·
+    <a href="https://github.com/sqtactical">GitHub</a>
+  </footer>
+</main>
+
+<script>
+  // i18n: el castellano es el texto fuente y la clave (como en Chirptenna). Para añadir un idioma:
+  // una entrada nueva en TEXTOS, una <option> en el selector y listo; lo que falte sale en castellano.
+  const TEXTOS = {
+    en: {
+      'Herramientas de antenas y mesh': 'Antenna and mesh tools',
+      'Proyectos abiertos para diseñar antenas impresas en PCB, medirlas con un NanoVNA y montar redes mesh.':
+        'Open projects to design PCB antennas, measure them with a NanoVNA and build mesh networks.',
+      'Generador de antenas para PCB, asistente de NanoVNA, planos de antenas de varilla y asistente de nodos mesh.':
+        'PCB antenna generator, NanoVNA assistant, rod antenna plans and a mesh node assistant.',
+      'Antenas': 'Antennas', 'Radioaficionado': 'Amateur radio', 'Mesh': 'Mesh',
+      'Generador de antenas fractales y planares para PCB: elige un tipo y una banda, ajústalo y exporta a KiCad, Gerber o DXF. Simulación con openEMS.':
+        'Fractal and planar PCB antenna generator: pick a type and a band, tune it and export to KiCad, Gerber or DXF. Simulated with openEMS.',
+      'Mide cualquier antena con un NanoVNA desde el navegador (Web Serial): resonancia, ROE, Smith y cuánto alargar o cortar.':
+        'Measure any antenna with a NanoVNA from the browser (Web Serial): resonance, SWR, Smith chart and how much to lengthen or trim.',
+      'Planos para construir antenas de varilla, tubo e hilo, calculados con NEC2.':
+        'Plans to build rod, tube and wire antennas, calculated with NEC2.',
+      'Firmware LoRa APRS para nRF52840 (pinout Meshtastic): tracker o digipeater, configurable desde la web.':
+        'LoRa APRS firmware for the nRF52840 (Meshtastic pinout): tracker or digipeater, configurable from the web.',
+      'Logbook de radioaficionado de código abierto para un solo operador: diario, concursos y activaciones. ADIF, Cabrillo y CSV.':
+        'Open-source amateur radio logbook for a single operator: daily log, contests and activations. ADIF, Cabrillo and CSV.',
+      'Asistente nodos mesh': 'Mesh node assistant',
+      'Configurador 3D para placas Meshtastic: lista de materiales y montaje guiado paso a paso.':
+        '3D configurator for Meshtastic boards: bill of materials and guided step-by-step assembly.',
+      'Estado honesto: casi todo lo de antenas está validado solo en simulación (openEMS), y hay medidas reales de unas pocas placas. Cada herramienta indica su estado y sus límites.':
+        'Honest status: almost all antenna work is validated only in simulation (openEMS), with real measurements of a few boards. Each tool states its status and limits.',
+      'Código bajo AGPL-3.0; diseños publicados bajo CC BY-NC 4.0.': 'Code under AGPL-3.0; published designs under CC BY-NC 4.0.',
+      'Web': 'Web', 'Código': 'Code', 'Tema': 'Theme', 'auto': 'auto', 'claro': 'light', 'oscuro': 'dark'
+    },
+    fr: {
+      'Herramientas de antenas y mesh': 'Outils d’antennes et de mesh',
+      'Proyectos abiertos para diseñar antenas impresas en PCB, medirlas con un NanoVNA y montar redes mesh.':
+        'Projets ouverts pour concevoir des antennes imprimées sur PCB, les mesurer avec un NanoVNA et monter des réseaux mesh.',
+      'Generador de antenas para PCB, asistente de NanoVNA, planos de antenas de varilla y asistente de nodos mesh.':
+        'Générateur d’antennes pour PCB, assistant NanoVNA, plans d’antennes à tige et assistant de nœuds mesh.',
+      'Antenas': 'Antennes', 'Radioaficionado': 'Radioamateur', 'Mesh': 'Mesh',
+      'Generador de antenas fractales y planares para PCB: elige un tipo y una banda, ajústalo y exporta a KiCad, Gerber o DXF. Simulación con openEMS.':
+        'Générateur d’antennes fractales et planaires pour PCB : choisissez un type et une bande, réglez-la et exportez vers KiCad, Gerber ou DXF. Simulation avec openEMS.',
+      'Mide cualquier antena con un NanoVNA desde el navegador (Web Serial): resonancia, ROE, Smith y cuánto alargar o cortar.':
+        'Mesurez n’importe quelle antenne avec un NanoVNA depuis le navigateur (Web Serial) : résonance, ROS, abaque de Smith et de combien rallonger ou raccourcir.',
+      'Planos para construir antenas de varilla, tubo e hilo, calculados con NEC2.':
+        'Plans pour construire des antennes en tige, tube et fil, calculés avec NEC2.',
+      'Firmware LoRa APRS para nRF52840 (pinout Meshtastic): tracker o digipeater, configurable desde la web.':
+        'Firmware LoRa APRS pour nRF52840 (brochage Meshtastic) : tracker ou digipeater, configurable depuis le web.',
+      'Logbook de radioaficionado de código abierto para un solo operador: diario, concursos y activaciones. ADIF, Cabrillo y CSV.':
+        'Carnet de trafic radioamateur open source pour un seul opérateur : journal, concours et activations. ADIF, Cabrillo et CSV.',
+      'Asistente nodos mesh': 'Assistant de nœuds mesh',
+      'Configurador 3D para placas Meshtastic: lista de materiales y montaje guiado paso a paso.':
+        'Configurateur 3D pour cartes Meshtastic : nomenclature et montage guidé pas à pas.',
+      'Estado honesto: casi todo lo de antenas está validado solo en simulación (openEMS), y hay medidas reales de unas pocas placas. Cada herramienta indica su estado y sus límites.':
+        'État honnête : presque tout ce qui concerne les antennes n’est validé qu’en simulation (openEMS), avec des mesures réelles de quelques cartes. Chaque outil indique son état et ses limites.',
+      'Código bajo AGPL-3.0; diseños publicados bajo CC BY-NC 4.0.': 'Code sous AGPL-3.0 ; designs publiés sous CC BY-NC 4.0.',
+      'Web': 'Web', 'Código': 'Code', 'Tema': 'Thème', 'auto': 'auto', 'claro': 'clair', 'oscuro': 'sombre'
+    },
+    de: {
+      'Herramientas de antenas y mesh': 'Antennen- und Mesh-Werkzeuge',
+      'Proyectos abiertos para diseñar antenas impresas en PCB, medirlas con un NanoVNA y montar redes mesh.':
+        'Offene Projekte zum Entwerfen von Leiterplattenantennen, zum Messen mit einem NanoVNA und zum Aufbau von Mesh-Netzen.',
+      'Generador de antenas para PCB, asistente de NanoVNA, planos de antenas de varilla y asistente de nodos mesh.':
+        'Antennengenerator für Leiterplatten, NanoVNA-Assistent, Baupläne für Stabantennen und ein Assistent für Mesh-Knoten.',
+      'Antenas': 'Antennen', 'Radioaficionado': 'Amateurfunk', 'Mesh': 'Mesh',
+      'Generador de antenas fractales y planares para PCB: elige un tipo y una banda, ajústalo y exporta a KiCad, Gerber o DXF. Simulación con openEMS.':
+        'Generator für fraktale und planare Leiterplattenantennen: Typ und Band wählen, abstimmen und nach KiCad, Gerber oder DXF exportieren. Simulation mit openEMS.',
+      'Mide cualquier antena con un NanoVNA desde el navegador (Web Serial): resonancia, ROE, Smith y cuánto alargar o cortar.':
+        'Jede Antenne mit einem NanoVNA im Browser messen (Web Serial): Resonanz, SWR, Smith-Diagramm und wie viel zu verlängern oder zu kürzen ist.',
+      'Planos para construir antenas de varilla, tubo e hilo, calculados con NEC2.':
+        'Baupläne für Stab-, Rohr- und Drahtantennen, berechnet mit NEC2.',
+      'Firmware LoRa APRS para nRF52840 (pinout Meshtastic): tracker o digipeater, configurable desde la web.':
+        'LoRa-APRS-Firmware für den nRF52840 (Meshtastic-Pinbelegung): Tracker oder Digipeater, über das Web konfigurierbar.',
+      'Logbook de radioaficionado de código abierto para un solo operador: diario, concursos y activaciones. ADIF, Cabrillo y CSV.':
+        'Quelloffenes Amateurfunk-Logbuch für einen einzelnen Operator: Tagebuch, Contests und Aktivierungen. ADIF, Cabrillo und CSV.',
+      'Asistente nodos mesh': 'Mesh-Knoten-Assistent',
+      'Configurador 3D para placas Meshtastic: lista de materiales y montaje guiado paso a paso.':
+        '3D-Konfigurator für Meshtastic-Boards: Stückliste und geführte Montage Schritt für Schritt.',
+      'Estado honesto: casi todo lo de antenas está validado solo en simulación (openEMS), y hay medidas reales de unas pocas placas. Cada herramienta indica su estado y sus límites.':
+        'Ehrlicher Stand: Fast alles zu den Antennen ist nur in der Simulation (openEMS) validiert, es gibt reale Messungen einiger weniger Platinen. Jedes Werkzeug nennt seinen Stand und seine Grenzen.',
+      'Código bajo AGPL-3.0; diseños publicados bajo CC BY-NC 4.0.': 'Code unter AGPL-3.0; veröffentlichte Designs unter CC BY-NC 4.0.',
+      'Web': 'Web', 'Código': 'Code', 'Tema': 'Design', 'auto': 'auto', 'claro': 'hell', 'oscuro': 'dunkel'
+    }
+  };
+  const raiz = document.documentElement, selIdioma = document.getElementById('idioma'), boton = document.getElementById('tema');
+  const orden = ['auto', 'claro', 'oscuro'];
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  let idioma = 'es', tema = 'auto';
+
+  const T = s => (TEXTOS[idioma] && TEXTOS[idioma][s]) || s;
+
+  document.querySelectorAll('[data-t]').forEach(e => { e.dataset.es = e.textContent.trim(); });
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const esDesc = metaDesc.content, esTitulo = document.title;
+
+  function aplicarIdioma(i) {
+    idioma = TEXTOS[i] ? i : 'es';
+    raiz.lang = idioma; selIdioma.value = idioma;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.es); });
+    document.title = T(esTitulo); metaDesc.content = T(esDesc);
+    boton.textContent = T('Tema') + ': ' + T(tema);
+    guardar('idioma', idioma);
+  }
+  function aplicarTema(t) {
+    tema = orden.includes(t) ? t : 'auto';
+    if (tema === 'auto') raiz.removeAttribute('data-tema'); else raiz.setAttribute('data-tema', tema);
+    boton.textContent = T('Tema') + ': ' + T(tema);
+    guardar('tema', tema);
+  }
+
+  boton.addEventListener('click', () => aplicarTema(orden[(orden.indexOf(tema) + 1) % 3]));
+  selIdioma.addEventListener('change', () => aplicarIdioma(selIdioma.value));
+
+  // Idioma: ?idioma=en en la URL, luego lo guardado, luego el del navegador
+  const pedido = new URLSearchParams(location.search).get('idioma') || leer('idioma') || (navigator.language || 'es').slice(0, 2);
+  tema = leer('tema') || 'auto';
+  aplicarTema(tema); aplicarIdioma(pedido);
+</script>
+</body>
+</html>
