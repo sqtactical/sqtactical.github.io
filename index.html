@@ -28,6 +28,8 @@
   main { max-width: 860px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
   header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   h1 { margin: 0 0 .3rem; font-size: 1.7rem; }
+  /* En móvil, los botones van debajo del título: en la misma fila no caben */
+  @media (max-width: 560px) { header { flex-direction: column; gap: 0; } h1 { overflow-wrap: anywhere; } header .sub { margin-bottom: .9rem; } }
   .sub { color: var(--muted); margin: 0 0 1.6rem; max-width: 60ch; }
   .controles { display: flex; gap: .5rem; flex-shrink: 0; }
   .controles button, .controles select {
@@ -180,7 +182,7 @@
     </article>
 
   </div>
-  <p class="aviso" data-t>PDF gratuitos con licencia CC BY-NC-SA 4.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.</p>
+  <p class="aviso" data-t>PDF gratuitos con licencia CC BY-NC-SA 4.0; código LaTeX, AGPL-3.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.</p>
 
   <h2 data-t>Placas (PCB)</h2>
   <div class="rejilla">
@@ -301,7 +303,7 @@
       'Cuadernillo A4': 'A4 booklet',
       'Español (A5)': 'Spanish (A5)',
       'Inglés (A5)': 'English (A5)',
-      'PDF gratuitos con licencia CC BY-NC-SA 4.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'Free PDFs under CC BY-NC-SA 4.0. More covers and booklets are in each repository. GhostNet’s content and ideas are S2 Underground’s, who do not endorse this edition.',
+      'PDF gratuitos con licencia CC BY-NC-SA 4.0; código LaTeX, AGPL-3.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'Free PDFs under CC BY-NC-SA 4.0; LaTeX code, AGPL-3.0. More covers and booklets are in each repository. GhostNet’s content and ideas are S2 Underground’s, who do not endorse this edition.',
       'Web': 'Web', 'Código': 'Code', 'Tema': 'Theme', 'auto': 'auto', 'claro': 'light', 'oscuro': 'dark'
     },
     fr: {
@@ -348,7 +350,7 @@
       'Cuadernillo A4': 'Livret A4',
       'Español (A5)': 'Espagnol (A5)',
       'Inglés (A5)': 'Anglais (A5)',
-      'PDF gratuitos con licencia CC BY-NC-SA 4.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'PDF gratuits sous licence CC BY-NC-SA 4.0. D’autres couvertures et livrets se trouvent dans chaque dépôt. Le contenu et les idées de GhostNet sont de S2 Underground, qui ne cautionne pas cette édition.',
+      'PDF gratuitos con licencia CC BY-NC-SA 4.0; código LaTeX, AGPL-3.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'PDF gratuits sous licence CC BY-NC-SA 4.0 ; code LaTeX, AGPL-3.0. D’autres couvertures et livrets se trouvent dans chaque dépôt. Le contenu et les idées de GhostNet sont de S2 Underground, qui ne cautionne pas cette édition.',
       'Web': 'Web', 'Código': 'Code', 'Tema': 'Thème', 'auto': 'auto', 'claro': 'clair', 'oscuro': 'sombre'
     },
     de: {
@@ -395,7 +397,7 @@
       'Cuadernillo A4': 'Broschüre A4',
       'Español (A5)': 'Spanisch (A5)',
       'Inglés (A5)': 'Englisch (A5)',
-      'PDF gratuitos con licencia CC BY-NC-SA 4.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'Kostenlose PDFs unter CC BY-NC-SA 4.0. Weitere Umschläge und Broschüren gibt es in den Repositories. Inhalt und Ideen von GhostNet stammen von S2 Underground; diese Ausgabe wird von ihnen nicht unterstützt.',
+      'PDF gratuitos con licencia CC BY-NC-SA 4.0; código LaTeX, AGPL-3.0. Hay más portadas y cuadernillos en cada repositorio. El contenido y las ideas de GhostNet son de S2 Underground, que no respalda esta edición.': 'Kostenlose PDFs unter CC BY-NC-SA 4.0; LaTeX-Code: AGPL-3.0. Weitere Umschläge und Broschüren gibt es in den Repositories. Inhalt und Ideen von GhostNet stammen von S2 Underground; diese Ausgabe wird von ihnen nicht unterstützt.',
       'Web': 'Web', 'Código': 'Code', 'Tema': 'Design', 'auto': 'auto', 'claro': 'hell', 'oscuro': 'dunkel'
     }
   };
